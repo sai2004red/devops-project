@@ -52,6 +52,16 @@ resource "aws_instance" "Jenkins" {
   instance_type          = "c7i-flex.large"
   vpc_security_group_ids = [aws_security_group.Linux-SG.id]
   key_name               = "Jenkins"
+  user_data = <<-EOF
+              #!/bin/bash
+              yum update -y
+              yum install -y java-17-amazon-corretto-devel git maven wget
+              wget -O /etc/yum.repos.d/jenkins.repo https://jenkins.io
+              rpm --import https://jenkins.io
+              yum install -y jenkins
+              systemctl daemon-reload
+              systemctl enable --now jenkins
+              EOF
 
   tags = {
     Name = "Jenkins"
