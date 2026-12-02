@@ -49,7 +49,7 @@ resource "aws_security_group" "Linux-SG" {
 # Create an EC2 instance
 resource "aws_instance" "Jenkins" {
   ami                    = var.ami
-  instance_type          = "c7i-flex.large"
+  instance_type          = "#Instance-type"
   vpc_security_group_ids = [aws_security_group.Linux-SG.id]
   key_name               = "Jenkins"
   user_data = <<-EOF
