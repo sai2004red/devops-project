@@ -42,16 +42,16 @@ resource "aws_security_group" "Linux-SG" {
   }
 
   tags = {
-    Name = "Linux-SG"
+    "Name" = "Linux-SG"
   }
 }
 
 # Create an EC2 instance
 resource "aws_instance" "Jenkins" {
   ami                    = var.ami
-  instance_type          = "#Instance-type"
+  instance_type          = #Instance-type
   vpc_security_group_ids = [aws_security_group.Linux-SG.id]
-  key_name               = "Jenkins"
+  key_name               = #Key-pair
   user_data = <<-EOF
               #!/bin/bash
               yum update -y
